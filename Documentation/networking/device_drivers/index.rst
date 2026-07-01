@@ -10,6 +10,7 @@ Contents:
 
    atm/index
    can/index
+   lin/index
    cellular/index
    ethernet/index
    fddi/index

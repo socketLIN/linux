@@ -23,6 +23,10 @@ Contents:
    iso15765-2
    j1939
    kapi
+   lin
+   lin-devnotes
+   lin-driver-api
+   lin-uart
    msg_zerocopy
    failover
    net_dim
