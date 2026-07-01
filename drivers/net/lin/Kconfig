@@ -56,4 +56,27 @@ config LIN_SLLIN
 	  To compile this driver as a module, choose M here: the module
 	  will be called sllin.
 
+config LIN_SDLIN
+	tristate "LIN over serdev (sdlin)"
+	depends on SERIAL_DEV_BUS
+	select LIN_UART
+	help
+	  LIN driver for several low cost LIN interfaces that are attached
+	  via serial lines (e.g. TJA102x), and are described in firmware
+	  via Device Tree or ACPI. Use this instead of sllin when the LIN
+	  node must come up before the userspace exists.
+
+	  Example DT binding:
+
+	    &uart3 {
+	        current-speed = <19200>;
+	        lin {
+	            compatible = "linux,sdlin";
+	            bitrate = <19200>;
+	        };
+	    };
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called sdlin.
+
 endif # LIN_DEV
