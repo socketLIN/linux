@@ -79,4 +79,17 @@ config LIN_SDLIN
 	  To compile this driver as a module, choose M here: the module
 	  will be called sdlin.
 
+config LIN_MCPPKS
+	tristate "Microchip PICkit Serial family LIN analyzers (mcppks)"
+	depends on USB
+	help
+	  LIN bus over Microchip's PICkit Serial firmware family: the
+	  LIN Serial Analyzer (APGDT001, USB ID 04d8:0a04, bound
+	  automatically) and the PICkit Serial Analyzer (DV164122,
+	  04d8:0036, bound explicitly through USB dynamic IDs, see
+	  Documentation/networking/device_drivers/lin/mcppks.rst).
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called mcppks.
+
 endif # LIN_DEV

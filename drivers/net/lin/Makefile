@@ -8,3 +8,4 @@ obj-y			+= dev/
 obj-$(CONFIG_LIN_VLIN)		+= vlin.o
 obj-$(CONFIG_LIN_SLLIN)		+= sllin.o
 obj-$(CONFIG_LIN_SDLIN)		+= sdlin.o
+obj-$(CONFIG_LIN_MCPPKS)	+= mcppks.o
