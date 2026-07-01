@@ -17,3 +17,16 @@ menuconfig LIN
 	  the LIN core; you will also need a driver for your specific
 	  LIN controller under the Network device support section.
 
+if LIN
+
+config LIN_RAW
+	tristate "Raw LIN Protocol (frame-level access with ID filtering)"
+	default y
+	help
+	  The raw LIN protocol offers access to a LIN bus via the BSD
+	  socket API. Applications exchange struct lin_frame with the
+	  kernel and configure subscribe filters, publisher ownership,
+	  master-role claim, and master schedules via setsockopt(). To
+	  send or receive raw LIN frames, use AF_LIN with protocol LIN_RAW.
+
+endif
