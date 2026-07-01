@@ -15,3 +15,13 @@ menuconfig LIN_DEV
 
 	  To compile as a module, choose M here: the module will be called
 	  lin-dev.
+
+if LIN_DEV
+
+config LIN_UART
+	bool
+	help
+	  Adds the UART transport logic for UART based LIN adapters to
+	  lin-dev.ko. Auto selected by sllin and sdlin.
+
+endif # LIN_DEV
