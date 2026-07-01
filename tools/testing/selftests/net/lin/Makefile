@@ -17,7 +17,12 @@ TEST_GEN_PROGS := \
 	lin_wakeup_test \
 	lin_err_test \
 	lin_lifecycle_test \
-	lin_stats_test
+	lin_stats_test \
+	lin_wire_test
+
+# Hardware diagnostic utility. Build and install it with the selftests, but do
+# not run it automatically: it claims the master role on a named real bus.
+TEST_GEN_PROGS_EXTENDED := lin_readback_latency
 
 TEST_INCLUDES := lin_harness.h
 
