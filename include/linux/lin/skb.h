@@ -19,6 +19,31 @@
 #include <linux/lin.h>
 #include <net/sock.h>
 
+struct sk_buff *alloc_lin_skb(struct net_device *dev,
+			      const struct lin_frame *frame);
+void lin_loopback_rx(struct net_device *dev, const struct lin_frame *frame,
+		     unsigned int owner_flags, u8 resp_id);
+
+/**
+ * lin_rx_frame - deliver a frame to the stack as bus observed rx.
+ * @dev: originating LIN netdev.
+ * @frame: the frame to deliver.
+ *
+ * Allocates the skb and hands it to netif_rx().
+ * The skb carries no owner tags, use lin_loopback_rx() for locally
+ * sourced frames.
+ *
+ * Context: Any context. Does not sleep (GFP_ATOMIC via alloc_lin_skb()).
+ */
+static inline void lin_rx_frame(struct net_device *dev,
+				const struct lin_frame *frame)
+{
+	struct sk_buff *skb = alloc_lin_skb(dev, frame);
+
+	if (skb)
+		netif_rx(skb);
+}
+
 /**
  * struct lin_skb_priv - private additional data inside LIN sk_buffs
  * @ifindex:	     ifindex of the first interface the LIN frame appeared on

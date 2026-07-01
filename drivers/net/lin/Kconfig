@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+menuconfig LIN_DEV
+	tristate "LIN Device Drivers"
+	depends on LIN
+	help
+	  Local Interconnect Network (LIN) is a low speed serial communications
+	  protocol (up to 20 kbit/s) typically used for low cost automotive
+	  applications. More information on the LIN network protocol family
+	  PF_LIN is contained in <Documentation/networking/lin.rst>.
+
+	  This section contains all the LIN device drivers including the
+	  virtual ones. If you own such devices or plan to use the virtual LIN
+	  interfaces to develop applications, say Y here.
+
+	  To compile as a module, choose M here: the module will be called
+	  lin-dev.

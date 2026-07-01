@@ -311,11 +311,15 @@ static inline void lin_set_ml_priv(struct net_device *dev, struct lin_dev *ld)
 	netdev_set_ml_priv(dev, ld, ML_PRIV_LIN);
 }
 
-/* rtnetlink glue: the shared link ops every LIN netdev inherits from
- * alloc_lindev(), and the pieces a driver with its own rtnl_link_ops
- * (vlin) plugs in instead. Wiring conventions: "rtnetlink wiring" in
- * Documentation/networking/lin-driver-api.rst.
- */
+void lin_setup(struct net_device *dev);
+void lin_dev_init(struct net_device *dev, const struct lin_dev_ops *ops,
+		  int sizeof_priv);
+struct net_device *alloc_lindev(int sizeof_priv,
+				const struct lin_dev_ops *ops);
+void free_lindev(struct net_device *dev);
+int  lin_register_netdev(struct net_device *dev);
+void lin_unregister_netdev(struct net_device *dev);
+
 size_t lin_link_get_size(const struct net_device *dev);
 int    lin_link_fill_info(struct sk_buff *skb, const struct net_device *dev);
 extern const struct nla_policy lin_link_policy[];
