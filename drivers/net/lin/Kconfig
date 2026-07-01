@@ -18,6 +18,17 @@ menuconfig LIN_DEV
 
 if LIN_DEV
 
+config LIN_VLIN
+	tristate "Virtual Local Interconnect Network interface (vlin)"
+	help
+	  Similar to the netwook loopback devices and socketCAN's vcan,
+	  vlin implements a software only virtual local LIN interface
+	  useful for testing and bus simulation without physical hardware. 
+	  Software-only LIN interface, the LIN analogue of vcan.
+
+	  To compile this driver as a module, choose M here: the module will
+	  be called vlin.
+
 config LIN_UART
 	bool
 	help
