@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Local Interconnect Network (LIN) network layer core configuration
+#
+
+menuconfig LIN
+	tristate "LIN bus subsystem support"
+	help
+	  Local Interconnect Network (LIN) is a low-cost, single-master
+	  serial bus widely used in automotive body electronics for
+	  subsystems where CAN is oversized — door modules, window lifts,
+	  seat controls, and similar. It is specified by ISO 17987.
+
+	  This option enables the PF_LIN protocol family, which provides
+	  socket-based access to LIN network interfaces following the same
+	  model as SocketCAN (PF_CAN). Select this if you want to build
+	  the LIN core; you will also need a driver for your specific
+	  LIN controller under the Network device support section.
+
