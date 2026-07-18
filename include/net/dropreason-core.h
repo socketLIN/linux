@@ -130,6 +130,7 @@
 	FN(DUALPI2_STEP_DROP)		\
 	FN(PSP_INPUT)			\
 	FN(PSP_OUTPUT)			\
+	FN(LIN_RX_INVALID_FRAME)	\
 	FNe(MAX)
 
 /**
@@ -622,6 +623,11 @@ enum skb_drop_reason {
 	SKB_DROP_REASON_PSP_INPUT,
 	/** @SKB_DROP_REASON_PSP_OUTPUT: PSP output checks failed */
 	SKB_DROP_REASON_PSP_OUTPUT,
+	/**
+	 * @SKB_DROP_REASON_LIN_RX_INVALID_FRAME: received
+	 * non conform LIN frame (or device is unable to receive LIN frames)
+	 */
+	SKB_DROP_REASON_LIN_RX_INVALID_FRAME,
 	/**
 	 * @SKB_DROP_REASON_MAX: the maximum of core drop reasons, which
 	 * shouldn't be used as a real 'reason' - only for tracing code gen
