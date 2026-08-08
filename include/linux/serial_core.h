@@ -500,6 +500,7 @@ int uart_get_fifo_control(struct uart_port *port,
 int uart_set_fifo_control(struct uart_port *port,
 			  const struct uart_fifo_control *ctl,
 			  enum uart_fifo_round round);
+struct uart_port *uart_port_from_tty(struct tty_struct *tty);
 
 #define NO_POLL_CHAR		0x00ff0000
 #define UART_CONFIG_TYPE	(1 << 0)

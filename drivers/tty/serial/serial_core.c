@@ -3038,6 +3038,40 @@ int uart_get_fifo_control(struct uart_port *port,
 EXPORT_SYMBOL_GPL(uart_get_fifo_control);
 
 /**
+ * uart_port_from_tty - resolve the serial core port behind a tty
+ * @tty: an open tty from any provider
+ *
+ * Identifies whether @tty is provided by the serial core and returns
+ * the bound port. Other tty providers (usb-serial, rfcomm, pty) also
+ * advertise TTY_DRIVER_TYPE_SERIAL but store foreign state in
+ * @tty->driver_data, so only the serial core can make this
+ * determination, by recognising its own tty_operations.
+ *
+ * The caller must hold @tty open, an open tty pins the uart_state
+ * backing store. A hotplugged port can still be removed after this
+ * returns, consumers must pass the port to APIs that revalidate it
+ * (uart_get_fifo_control() and friends recheck @port->state).
+ *
+ * Context: any context.
+ * Return: the bound uart_port, or NULL when @tty is not a serial core
+ *         tty or its port has been removed.
+ */
+struct uart_port *uart_port_from_tty(struct tty_struct *tty)
+{
+	struct uart_state *state;
+
+	if (!tty || tty->ops != &uart_ops)
+		return NULL;
+
+	state = tty->driver_data;
+	if (!state)
+		return NULL;
+
+	return READ_ONCE(state->uart_port);
+}
+EXPORT_SYMBOL_GPL(uart_port_from_tty);
+
+/**
  * uart_set_fifo_control - program FIFO control on a port from in-kernel
  * @port: serial port to modify
  * @ctl: requested FIFO state (enable flag plus RX/TX trigger levels)
